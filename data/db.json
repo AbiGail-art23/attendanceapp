@@ -1,0 +1,22 @@
+{
+  "students": [
+    {
+      "id": "2",
+      "name": "Jane Smith",
+      "class": "10B",
+      "attendance": 92,
+      "presentDays": 23,
+      "totalDays": 25,
+      "details": "Excellent attendance record"
+    },
+    {
+      "id": "f798",
+      "name": "hed7tyui",
+      "class": "10A",
+      "attendance": 38,
+      "presentDays": 11,
+      "totalDays": 29,
+      "details": "yftufyhjio"
+    }
+  ]
+}
