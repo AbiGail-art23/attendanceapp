@@ -1,4 +1,4 @@
-import { useParams, useNavigate} from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 
 const StudentDetails = () => {
@@ -6,7 +6,7 @@ const StudentDetails = () => {
   const [student, setStudent] = useState(null);
   const [isPending, setIsPending] = useState(true);
   const [error, setError] = useState(null);
-  const history = useNavigate();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchStudent = async () => {
@@ -27,13 +27,22 @@ const StudentDetails = () => {
   }, [id]);
 
   const handleDelete = async () => {
-    try {
-      await fetch(`http://localhost:8000/students/${id}`, {
-        method: 'DELETE'
-      });
-      history.push('/');
-    } catch (err) {
-      console.error('Error deleting student:', err);
+    // Add confirmation dialog
+    if (window.confirm('Are you sure you want to delete this student?')) {
+      try {
+        const response = await fetch(`http://localhost:8000/students/${id}`, {
+          method: 'DELETE'
+        });
+        
+        if (!response.ok) {
+          throw new Error('Failed to delete student');
+        }
+        
+        navigate('/');
+      } catch (err) {
+        console.error('Error deleting student:', err);
+        setError('Failed to delete student. Please try again.');
+      }
     }
   };
 
@@ -80,9 +89,22 @@ const StudentDetails = () => {
             <button onClick={() => markAttendance(false)}>Mark Absent</button>
           </div>
           
-          <button onClick={handleDelete}>Delete Student</button>
+          <button 
+            onClick={handleDelete} 
+            className="delete-btn"
+            
+          >
+            Delete Student
+          </button>
         </article>
       )}
+      
+      
+      <footer className="footer">
+        <h2>Student Attendance System</h2>
+        <p>© {new Date().getFullYear()} Student Attendance System</p>
+        <p>Contact: admin@school.edu | Phone: (123) 456-7890</p>
+      </footer>
     </div>
   );
 };
