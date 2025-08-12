@@ -79,7 +79,7 @@ const StudentDetails = () => {
         <article>
           <h2>{student.name}</h2>
           <p>Class: {student.class}</p>
-          <p>Attendance: {student.attendance}%</p>
+          <p>Attendance: {student.attendance}</p>
           <p>Present Days: {student.presentDays}</p>
           <p>Total Days: {student.totalDays}</p>
           <p>Details: {student.details}</p>
@@ -103,7 +103,7 @@ const StudentDetails = () => {
       <footer className="footer">
         <h2>Student Attendance System</h2>
         <p>© {new Date().getFullYear()} Student Attendance System</p>
-        <p>Contact: admin@school.edu | Phone: (123) 456-7890</p>
+        <p>Contact: sevic@school.edu | Phone: +(237) 654-175-001</p>
       </footer>
     </div>
   );

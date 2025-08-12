@@ -1,3 +1,22 @@
 {
-  "students": []
+  "students": [
+    {
+      "id": "c125",
+      "name": "gh",
+      "class": "10A",
+      "attendance": 11,
+      "presentDays": 3,
+      "totalDays": 28,
+      "details": "h"
+    },
+    {
+      "id": "af62",
+      "name": "fjgf",
+      "class": "10A",
+      "attendance": 42,
+      "presentDays": 10,
+      "totalDays": 24,
+      "details": "ssf"
+    }
+  ]
 }
